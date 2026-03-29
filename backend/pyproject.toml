@@ -5,6 +5,9 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "django>=5.2.12",
+    "django-cors-headers>=4.9.0",
+    "djangorestframework>=3.17.1",
     "mercapy>=1.0.3",
     "psycopg2-binary>=2.9.11",
     "python-dotenv>=1.2.2",

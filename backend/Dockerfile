@@ -17,5 +17,7 @@ RUN apt-get purge -y --auto-remove gcc
 # Copy the rest of the application
 COPY . .
 
-# Run the python app using uv
-CMD ["uv", "run", "python", "-u", "main.py"]
+EXPOSE 8000
+
+# Default to run Django server. For the scraper, we'll override this in docker-compose.yml
+CMD ["uv", "run", "python", "manage.py", "runserver", "0.0.0.0:8000"]
