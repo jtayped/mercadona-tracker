@@ -44,6 +44,9 @@ services:
     build: ./frontend
     container_name: mercadona-frontend
     command: ["npm", "run", "dev"]
+    environment:
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
     ports:
       - "3000:3000"
     volumes:
