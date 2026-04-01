@@ -12,6 +12,8 @@ class Product(Base):
     is_pack = Column(Boolean, default=False)
     alcohol_by_volume = Column(String)
     iva = Column(Float)
+    description = Column(String)
+    thumbnail = Column(String)
     
     # Relationship to histories
     histories = relationship("PriceHistory", back_populates="product", cascade="all, delete-orphan")

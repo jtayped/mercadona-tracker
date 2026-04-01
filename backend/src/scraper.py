@@ -55,18 +55,30 @@ def scrape_daily_catalog(test_mode=False):
                         
                     p_id = str(p_id)
                         
-                    # Deduplicate across warehouses instantly!
                     if p_id in seen_product_ids:
                         continue
+                        
+                    # Extract best thumbnail from photos if generic thumbnail is missing
+                    photos = fetch_product_value(prod, ["photos"], [])
+                    extracted_thumb = fetch_product_value(prod, ["thumbnail"], None)
+                    if not extracted_thumb and photos and len(photos) > 0:
+                        try:
+                            # Typically URL or file_name is present
+                            photo = photos[0]
+                            extracted_thumb = getattr(photo, 'regular', getattr(photo, 'url', getattr(photo, 'file_name', None)))
+                        except:
+                            pass
                         
                     # Build SQL Model
                     # We use merge to automatically INSERT or UPDATE the static metadata
                     db_product = Product(
                         id=p_id,
-                        name=fetch_product_value(prod, ["name"], "Unknown"),
+                        name=fetch_product_value(prod, ["name", "legal_name", "display_name"], "Unknown"),
                         is_pack=fetch_product_value(prod, ["is_pack"], False),
                         alcohol_by_volume=str(fetch_product_value(prod, ["alcohol_by_volume", "abv"], "")),
-                        iva=float(fetch_product_value(prod, ["iva"], 0.0) or 0.0)
+                        iva=float(fetch_product_value(prod, ["iva"], 0.0) or 0.0),
+                        description=fetch_product_value(prod, ["description", "details"], ""),
+                        thumbnail=str(extracted_thumb) if extracted_thumb else None
                     )
                     
                     try:

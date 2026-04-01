@@ -5,7 +5,8 @@ export default async function HomePage() {
   const res = await fetch("http://backend:8000/api/products/", { cache: 'no-store' });
   let products = [];
   if (res.ok) {
-    products = await res.json();
+    const payload = await res.json();
+    products = payload.data || [];
   }
 
   return (
@@ -23,8 +24,14 @@ export default async function HomePage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {products.map((p: any) => (
                 <div key={p.id} className="bg-white/5 rounded-lg p-4 border border-white/10 shadow-lg hover:bg-white/10 transition-colors">
+                  {p.thumbnail && (
+                    <div className="relative w-full h-48 mb-4 rounded overflow-hidden flex items-center justify-center bg-white/10">
+                      <img src={p.thumbnail} alt={p.name} className="object-contain max-h-full max-w-full" />
+                    </div>
+                  )}
                   <h3 className="font-bold text-lg mb-2 truncate" title={p.name}>{p.name}</h3>
                   <div className="flex flex-col gap-1 text-sm text-gray-300">
+                    <p className="mb-2 line-clamp-2 text-white/70" title={p.description}>{p.description}</p>
                     <span>ID: {p.id}</span>
                     <span>Format: {p.is_pack ? "Pack" : "Unit"}</span>
                     <span>IVA: {p.iva}%</span>
