@@ -27,8 +27,9 @@ SECRET_KEY = 'django-insecure-wo&jvm5wsxdq)9q!w@%axe(pzt2=5#6)%s4_olremo8p7!6wqk
 DEBUG = True
 
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'backend', '0.0.0.0']
-
+# Allow hosts dynamically for production scenarios behind reverse proxy
+raw_allowed_hosts = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1,backend,0.0.0.0,*')
+ALLOWED_HOSTS = [host.strip() for host in raw_allowed_hosts.split(',')]
 # Allow local development Next.js server
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",

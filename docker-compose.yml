@@ -51,5 +51,17 @@ services:
       - /app/node_modules
     restart: unless-stopped
 
+  nginx:
+    image: nginx:latest
+    container_name: mercadona-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    restart: unless-stopped
+
 volumes:
   pg-data:

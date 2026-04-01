@@ -12,6 +12,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED 1
 
 # Ensure you can build it. We might need some ENV vars here for public vars if any.
+ENV SKIP_ENV_VALIDATION=1
 RUN npm run build
 
 EXPOSE 3000
